@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Expense Tracker</title>
+</head>
+<body>
+
+    <h1>Expense Tracker</h1>
+    <section id="expense-form">
+    <h2>Add New Transaction</h2>
+    <form id="transaction-form">
+        <div>
+            <label for="description">Description</label>
+             <input
+                    type="text"
+                    id="description"
+                    placeholder="Enter description"
+                    required
+                >
+        </div>
+
+        <div>
+          <label for="amount">Amount</label>
+                <input
+                    type="number"
+                    id="amount"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="Enter amount"
+                    required
+                >
+            </div>
+
+        <div>
+                <label for="category">Category</label>
+                <select id="category" required>
+                    <option value="" disabled selected>Select category</option>
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+        
+        
+        <div>
+                <label for="type">Type</label>
+                <select id="type" required>
+                    <option value="" disabled selected>Select category</option>
+                    <option value="Expense">Expense</option>
+                    <option value="Income">Income</option>
+                </select>
+            </div>
+            <button type="submit" id="add-btn">Add Entry</button>
+            <button type="button" id="cancel-btn" style="display: none;">Cancel Edit</button>
+    </form>
+    </section>
+
+    <section id="dashboard">
+        <div id="income-container">
+            <h3>Total Income</h3>
+            <p id="total-income">₹0</p>
+        </div>
+        <div id="expenses-container">
+            <h3>Total Expenses</h3>
+           <p id="total-expenses">₹0</p>
+        </div>
+        <div id="balance-container">
+            <h3>Balance</h3>
+            <p id="balance">₹0</p>
+        </div>
+    </section>
+
+        <section id="transaction-history">
+        <h2>Transaction History</h2>
+        <p id="transaction-count"></p>
+        <input
+         type="text"
+         id="search-input"
+         placeholder="Search transactions..."
+         >
+        <button id="clear-search">Clear Search</button>
+
+        <select id="transaction-filter">
+           <option value="all">All Transactions</option>
+           <option value="income">Income</option>
+           <option value="expense">Expenses</option>
+           <option value="food">Food</option>
+           <option value="travel">Travel</option>
+           <option value="shopping">Shopping</option>
+           <option value="bills">Bills</option>
+           <option value="other">Other</option>
+    </select>
+        <ul id="transaction-list">
+
+
+        </ul>
+    </section>
+<script src="script.js"></script> 
+</body>
+</html>
